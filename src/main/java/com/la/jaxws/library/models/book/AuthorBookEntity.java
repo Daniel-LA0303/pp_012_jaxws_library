@@ -1,32 +1,23 @@
 package com.la.jaxws.library.models.book;
 
-import com.la.jaxws.library.models.autor.AuthorEntity;
-
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.IdClass;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "authors_book")
+@IdClass(AuthorBookId.class)
 public class AuthorBookEntity {
 
-	/**
-	 * ID del autor
-	 */
 	@Id
-	@ManyToOne
-	@JoinColumn(name = "id_author", referencedColumnName = "id_author")
-	private AuthorEntity author;
+	@Column(name = "id_author")
+	private Long authorId;
 
-	/**
-	 * ID del libro
-	 */
 	@Id
-	@ManyToOne
-	@JoinColumn(name = "id_book", referencedColumnName = "id_book")
-	private BookEntity book;
+	@Column(name = "id_book")
+	private Long bookId;
 
 	/**
 	 * 
@@ -35,48 +26,48 @@ public class AuthorBookEntity {
 	}
 
 	/**
-	 * @param author
-	 * @param book
+	 * @param authorId
+	 * @param bookId
 	 */
-	public AuthorBookEntity(AuthorEntity author, BookEntity book) {
-		this.author = author;
-		this.book = book;
+	public AuthorBookEntity(Long authorId, Long bookId) {
+		this.authorId = authorId;
+		this.bookId = bookId;
 	}
 
 	/**
-	 * return the value of the propertie author
+	 * return the value of the propertie authorId
 	 *
-	 * @return the author
+	 * @return the authorId
 	 */
-	public AuthorEntity getAuthor() {
-		return author;
+	public Long getAuthorId() {
+		return authorId;
 	}
 
 	/**
-	 * return the value of the propertie book
+	 * return the value of the propertie bookId
 	 *
-	 * @return the book
+	 * @return the bookId
 	 */
-	public BookEntity getBook() {
-		return book;
+	public Long getBookId() {
+		return bookId;
 	}
 
 	/**
-	 * set the value of the proppertie author
+	 * set the value of the proppertie authorId
 	 *
-	 * @param author the author to set
+	 * @param authorId the authorId to set
 	 */
-	public void setAuthor(AuthorEntity author) {
-		this.author = author;
+	public void setAuthorId(Long authorId) {
+		this.authorId = authorId;
 	}
 
 	/**
-	 * set the value of the proppertie book
+	 * set the value of the proppertie bookId
 	 *
-	 * @param book the book to set
+	 * @param bookId the bookId to set
 	 */
-	public void setBook(BookEntity book) {
-		this.book = book;
+	public void setBookId(Long bookId) {
+		this.bookId = bookId;
 	}
 
 }

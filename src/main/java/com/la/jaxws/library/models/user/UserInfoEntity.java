@@ -32,7 +32,7 @@ public class UserInfoEntity {
 	private String lastName;
 
 	@Column(name = "id_country")
-	private Integer idCountry;
+	private Long idCountry;
 
 	/**
 	 * 
@@ -50,7 +50,7 @@ public class UserInfoEntity {
 	 * @param idCountry
 	 */
 	public UserInfoEntity(Long id, String bio, String website, String gender, String firstName, String lastName,
-			Integer idCountry) {
+			Long idCountry) {
 		this.id = id;
 		this.bio = bio;
 		this.website = website;
@@ -101,7 +101,7 @@ public class UserInfoEntity {
 	 *
 	 * @return the idCountry
 	 */
-	public Integer getIdCountry() {
+	public Long getIdCountry() {
 		return idCountry;
 	}
 
@@ -164,7 +164,7 @@ public class UserInfoEntity {
 	 *
 	 * @param idCountry the idCountry to set
 	 */
-	public void setIdCountry(Integer idCountry) {
+	public void setIdCountry(Long idCountry) {
 		this.idCountry = idCountry;
 	}
 

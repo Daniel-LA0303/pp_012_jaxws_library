@@ -1,0 +1,20 @@
+<jaxws:bindings
+    xmlns:jaxws="https://jakarta.ee/xml/ns/jaxws"
+    xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb"
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    jaxws:version="3.0"
+    wsdlLocation="library.wsdl">
+
+  <jaxws:bindings node="//wsdl:definitions">
+    <jaxws:package name="com.la.jaxws.library.stubs"/>
+  </jaxws:bindings>
+
+  <jaxws:bindings node="//xsd:schema">
+    <jaxb:globalBindings>
+      <jaxb:javaType name="java.lang.String" xmlType="xsd:string" />
+    </jaxb:globalBindings>
+  </jaxws:bindings>
+
+</jaxws:bindings>
+

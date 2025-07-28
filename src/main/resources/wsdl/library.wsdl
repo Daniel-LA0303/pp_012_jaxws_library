@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="UserService"
+    targetNamespace="http://ejemplo.com/ws"
+    xmlns:tns="http://ejemplo.com/ws"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+  <types>
+    <xsd:schema targetNamespace="http://ejemplo.com/ws" elementFormDefault="qualified">
+
+      <!-- Request para registrar usuario -->
+      <xsd:element name="registerUserRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="username" type="xsd:string"/>
+            <xsd:element name="email" type="xsd:string"/>
+            <xsd:element name="password" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- Tipo ApiResponse solo con info común -->
+      <xsd:complexType name="ApiResponse">
+        <xsd:sequence>
+          <xsd:element name="status" type="xsd:int"/>
+          <xsd:element name="message" type="xsd:string"/>
+          <xsd:element name="error" type="xsd:boolean" minOccurs="0"/>
+          <xsd:element name="timestamp" type="xsd:dateTime" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- Datos específicos del usuario -->
+      <xsd:complexType name="UserInfo">
+        <xsd:sequence>
+          <xsd:element name="userId" type="xsd:int"/>
+          <xsd:element name="username" type="xsd:string"/>
+          <xsd:element name="email" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- Respuesta con ApiResponse y datos separados -->
+      <xsd:element name="registerUserResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="apiResponse" type="tns:ApiResponse"/>
+            <xsd:element name="userInfo" type="tns:UserInfo" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- Fault para email duplicado -->
+      <xsd:element name="EmailAlreadyExistsFault">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="message" type="xsd:string"/>
+            <xsd:element name="email" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+    </xsd:schema>
+  </types>
+
+  <!-- Mensajes -->
+  <message name="RegisterUserRequest">
+    <part name="parameters" element="tns:registerUserRequest"/>
+  </message>
+
+  <message name="RegisterUserResponse">
+    <part name="parameters" element="tns:registerUserResponse"/>
+  </message>
+
+  <message name="EmailAlreadyExistsFault">
+    <part name="fault" element="tns:EmailAlreadyExistsFault"/>
+  </message>
+
+  <!-- PortType -->
+  <portType name="UserService">
+    <operation name="registerUser">
+      <input message="tns:RegisterUserRequest"/>
+      <output message="tns:RegisterUserResponse"/>
+      <fault name="EmailAlreadyExistsFault" message="tns:EmailAlreadyExistsFault"/>
+    </operation>
+  </portType>
+
+  <!-- Binding -->
+  <binding name="UserServiceSoapBinding" type="tns:UserService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="registerUser">
+      <soap:operation soapAction="registerUser"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+      <fault name="EmailAlreadyExistsFault">
+        <soap:fault name="EmailAlreadyExistsFault" use="literal"/>
+      </fault>
+    </operation>
+  </binding>
+
+  <!-- Servicio -->
+  <service name="UserService">
+    <port name="UserServicePort" binding="tns:UserServiceSoapBinding">
+      <soap:address location="http://localhost:8080/ws/users"/>
+    </port>
+  </service>
+
+</definitions>
+
+

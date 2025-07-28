@@ -23,6 +23,12 @@
 	      <version>9.1.0</version>
 	      <scope>provided</scope>
 	    </dependency>
+	      <dependency>
+		    <groupId>com.sun.xml.ws</groupId>
+		    <artifactId>jaxws-rt</artifactId>
+		    <version>4.0.3</version>
+		  </dependency>
+
 	
 	    <!-- Hibernate Core para JPA -->
 	    <dependency>
@@ -47,14 +53,47 @@
   	</dependencies>
 
 
-    <build>
-    	<finalName>api-rest-jaxrs</finalName> 
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-war-plugin</artifactId>
-                <version>3.3.2</version>
-            </plugin>
-        </plugins>
-   </build>
+   <build>
+      <finalName>pp-012-javaee-jaxws-library</finalName>
+	  <plugins>
+	    <plugin>
+		  <groupId>com.sun.xml.ws</groupId>
+		  <artifactId>jaxws-maven-plugin</artifactId>
+		  <version>4.0.2</version>
+		  <executions>
+		    <execution>
+		      <id>wsimport</id>
+		      <goals>
+		        <goal>wsimport</goal>
+		      </goals>
+		      <phase>generate-sources</phase>
+		    </execution>
+		  </executions>
+		  <configuration>
+		    <wsdlFiles>
+		      <wsdlFile>${project.basedir}/src/main/resources/wsdl/library.wsdl</wsdlFile>
+		    </wsdlFiles>
+		    <packageName>com.la.jaxws.library.stubs</packageName>
+		    
+		    <!-- Aquí cambias la ruta destino a la carpeta src/main/java para que sea parte de tu código fuente -->
+		    <sourceDestDir>${project.basedir}/src/main/java</sourceDestDir>
+		
+		    <keep>true</keep>
+		    <verbose>true</verbose>
+		
+		    <bindingFiles>
+		      <bindingFile>${project.basedir}/src/main/resources/wsdl/jakarta-bindings.xml</bindingFile>
+		    </bindingFiles>
+		  </configuration>
+		  <dependencies>
+		    <dependency>
+		      <groupId>com.sun.xml.ws</groupId>
+		      <artifactId>jaxws-tools</artifactId>
+		      <version>4.0.3</version>
+		    </dependency>
+		  </dependencies>
+		</plugin>
+	</plugins>
+</build>
+
 </project>

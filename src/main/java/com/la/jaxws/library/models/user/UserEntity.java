@@ -37,7 +37,7 @@ public class UserEntity {
 	private LocalDateTime updatedAt;
 
 	@Column(name = "id_user_info")
-	private Integer idUserInfo;
+	private Long idUserInfo;
 
 	/**
 	 * 
@@ -56,7 +56,7 @@ public class UserEntity {
 	 * @param idUserInfo
 	 */
 	public UserEntity(Integer id, String username, String email, String passwordHash, Boolean active,
-			LocalDateTime createdAt, LocalDateTime updatedAt, Integer idUserInfo) {
+			LocalDateTime createdAt, LocalDateTime updatedAt, Long idUserInfo) {
 		this.id = id;
 		this.username = username;
 		this.email = email;
@@ -108,7 +108,7 @@ public class UserEntity {
 	 *
 	 * @return the idUserInfo
 	 */
-	public Integer getIdUserInfo() {
+	public Long getIdUserInfo() {
 		return idUserInfo;
 	}
 
@@ -180,7 +180,7 @@ public class UserEntity {
 	 *
 	 * @param idUserInfo the idUserInfo to set
 	 */
-	public void setIdUserInfo(Integer idUserInfo) {
+	public void setIdUserInfo(Long idUserInfo) {
 		this.idUserInfo = idUserInfo;
 	}
 
